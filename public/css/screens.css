@@ -1,0 +1,668 @@
+/* 로그인·시작·영업 화면에 함께 쓰는 크기 */
+body {
+  --title-height: clamp(44px, 6.8dvh, 60px);
+  --pavement-height: clamp(58px, 5vw, 76px);
+  --frame-width: min(
+    1660px,
+    calc(100% - 16px),
+    max(480px, calc(200dvh - 3 * var(--title-height) - 2 * var(--pavement-height) - 50px))
+  );
+  background-color: #24201e;
+  background-image: repeating-conic-gradient(#d6b59107 0 25%, transparent 0 50%);
+  background-size: 28px 28px;
+}
+
+body > header {
+  height: var(--title-height);
+  background: #27211d;
+}
+
+/* 로그인·메뉴·영업 화면의 공통 영역 크기와 배치 */
+.atelier-stage {
+  width: var(--frame-width);
+  max-width: none;
+  min-height: calc(100dvh - var(--title-height));
+  padding: 0;
+  display: grid;
+  align-content: center;
+  container-type: inline-size;
+}
+
+.atelier-stage :is(.auth, .menu, .playfield) {
+  height: calc(50cqw + var(--pavement-height) + 2px);
+  border: 2px solid #75583f;
+  border-radius: 8px;
+  box-shadow: 0 5px 16px #120e0c66;
+}
+
+.menu,
+.auth {
+  min-height: 0;
+}
+
+.menu {
+  display: grid;
+  align-content: safe center;
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.menu-buttons {
+  width: min(310px, 100%);
+  margin: 20px auto 0;
+}
+
+.menu p {
+  margin: 0;
+}
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+  overflow: hidden;
+  background: #f2e3c2;
+}
+
+/* 인증 배경 위 로그인 카드의 배치 기준 */
+.login-desk {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-items: safe center;
+  padding: clamp(16px, 3cqw, 54px);
+  border-left: 4px solid #805e42;
+  background: repeating-linear-gradient(0deg, #97633c07 0 1px, transparent 1px 5px), #eddfc1;
+}
+
+.login {
+  width: min(100%, 420px);
+  margin: 0 auto;
+  gap: 12px;
+  color: #44352c;
+  padding: clamp(18px, 2.4cqw, 40px);
+  border: 1px solid #bc9d6d;
+  border-top: 5px solid #596a53;
+  border-radius: 3px;
+  background: #fff0cd;
+  box-shadow: 3px 4px 0 #ae916647;
+}
+
+.login h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #413c30;
+  font-size: clamp(19px, 1.85cqw, 30px);
+  padding-bottom: 12px;
+  border-bottom: 1px solid #cdb28b;
+}
+
+.login h2::before {
+  content: '';
+  width: clamp(42px, 5cqw, 74px);
+  aspect-ratio: 1;
+  flex: none;
+  background: url('../assets/guide-paint.png') center / contain no-repeat;
+  filter: contrast(1.15) brightness(1.27);
+  mix-blend-mode: multiply;
+  image-rendering: pixelated;
+}
+
+.login :is(label, small, p, a, .eye-toggle) {
+  color: #65523f;
+}
+
+.login p {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+.login .danger {
+  color: #943b30;
+}
+
+.login a {
+  justify-self: center;
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
+
+/* 인증 폼 입력칸 스타일 */
+.login input:not([type='range']):not([type='color']) {
+  background: #fff9e9;
+  color: #392e24;
+  border-color: #b99b78;
+}
+
+.login button.primary {
+  background: #465f50;
+  border-color: #364d40;
+  color: #fff5d9;
+}
+
+.login button.primary:hover {
+  background: #395244;
+}
+
+.login :is(input, button, a):focus-visible {
+  outline-color: #446b65;
+}
+
+/* 작은 화면의 전체 레이아웃 보정 */
+@media (max-width: 600px) {
+  body {
+    --pavement-height: 75px;
+    --frame-width: calc(100% - 6px);
+  }
+}
+@media (max-height: 500px) and (min-width: 601px) {
+  body {
+    --title-height: 34px;
+    --pavement-height: 48px;
+    --frame-width: min(calc(100% - 16px), max(420px, calc(200dvh - 238px)));
+  }
+}
+/* 컨테이너 너비에 따른 화면 요소 재배치 */
+@container (max-width: 760px) {
+  .menu-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 400px);
+    max-width: none;
+    gap: 8px;
+  }
+
+  .menu-buttons button {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  .menu h1 {
+    font-size: clamp(34px, 8cqw, 54px);
+    margin: 8px 0;
+  }
+
+  .auth {
+    grid-template-columns: minmax(0, 1fr) minmax(245px, 1fr);
+  }
+
+  .login-desk {
+    padding: 12px;
+  }
+
+  .login {
+    gap: 8px;
+    padding: 14px;
+  }
+}
+@container (max-width: 470px) {
+  .auth {
+    grid-template: 58px minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .login-desk {
+    padding: 8px 12px;
+    border-left: 0;
+    border-top: 2px solid #805e42;
+  }
+
+  .login {
+    padding: 10px 14px;
+    gap: 6px;
+  }
+
+  .login h2 {
+    padding-bottom: 5px;
+  }
+
+  .login h2::before {
+    width: 28px;
+  }
+
+  .login p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .menu-buttons {
+    margin-top: 12px;
+  }
+}
+
+/* 표지 배경을 사용하는 인증 화면 전용 디자인 */
+.sign-in {
+  position: relative;
+  grid-template: minmax(0, 1fr) / minmax(0, 65%) minmax(0, 1fr);
+  background:
+    radial-gradient(ellipse at 42% 45%, transparent 35%, #452b2155 110%),
+    linear-gradient(110deg, #54372930, #4e312742),
+    #cfb289 url('../assets/crayon-cover.png') center / 100% 100% no-repeat;
+}
+
+.cover-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sign-in .login-desk {
+  grid-column: 2;
+  margin-block: min(10cqw, 15dvh) 4cqw;
+  padding: 4px 9% 8px 2%;
+  border: none;
+  background: transparent;
+}
+
+.sign-in .login {
+  width: 100%;
+  max-width: 365px;
+  min-width: 0;
+  margin: auto;
+  padding: clamp(12px, 2cqw, 30px);
+  gap: clamp(8px, 1.05cqw, 16px);
+  color: #fff1d5;
+  background: linear-gradient(145deg, #524135, #382e28);
+  border: 1px solid #674c3a;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 3px #49382e,
+    inset 0 0 0 4px #98795a,
+    2px 4px 0 #694b32aa,
+    0 7px 12px #52362330;
+}
+
+.sign-in .login h2 {
+  font-size: clamp(18px, 2cqw, 30px);
+  color: #fff0cd;
+  border-color: #9f7e57;
+}
+
+.sign-in .login h2::before {
+  display: none;
+}
+
+.sign-in .login :is(label, p, a) {
+  color: #ecd9bc;
+}
+
+.sign-in .login .danger {
+  color: #ffbba5;
+}
+
+.sign-in .login input:not([type='range']):not([type='color']) {
+  min-width: 0;
+  color: #3e3027;
+  background: #f0e2c9;
+  border: 1px solid #bfa177;
+  border-radius: 3px;
+}
+
+.sign-in .login .primary {
+  color: #fff6df;
+  background: #884831;
+  border: 1px solid #d49b74;
+  box-shadow:
+    inset 0 1px #b97752,
+    0 2px #33271f;
+}
+
+.sign-in .login .primary:hover {
+  background: #994f37;
+}
+
+.sign-in .login a {
+  justify-self: center;
+  padding: 3px;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sign-in .login :focus-visible {
+  outline-color: #f5c987;
+}
+@container (max-width:570px) {
+  .sign-in {
+    grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+  }
+
+  .sign-in .login-desk {
+    padding: 2px 5% 4px 0;
+    margin-block: 10cqw 3cqw;
+  }
+
+  .sign-in .login {
+    gap: 5px;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow:
+      inset 0 0 0 1px #98795a,
+      1px 2px #694b32aa;
+  }
+
+  .sign-in .login h2 {
+    font-size: 15px;
+    padding-bottom: 4px;
+  }
+
+  .sign-in .login :is(p, label, a) {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .sign-in .login input:not([type='range']):not([type='color']) {
+    padding-block: 4px;
+  }
+
+  .sign-in .login .primary {
+    padding: 5px 2px;
+    font-size: 12px;
+  }
+}
+
+/* 회원가입의 추가 입력란을 고려한 카드 영역 조정 */
+.sign-up .login-desk {
+  margin-block: 5cqw 2cqw;
+}
+
+.sign-up .login {
+  gap: clamp(6px, 0.7cqw, 10px);
+  padding: clamp(12px, 1.5cqw, 22px);
+}
+
+.sign-up .login small {
+  color: #dfc6a5;
+  font-size: 0.8em;
+  font-weight: normal;
+}
+@container (max-width: 570px) {
+  .sign-up {
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  }
+
+  .sign-up .login-desk {
+    margin-block: 6cqw 2cqw;
+    padding-inline: 2px 5%;
+  }
+
+  .sign-up .login small {
+    font-size: 11px;
+  }
+}
+
+.sign-in .login :is(button.primary, a) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(12px, calc(9px + 0.55cqw), 17px);
+  line-height: 1.3;
+  padding: clamp(5px, 0.85cqw, 12px) clamp(4px, 1.2cqw, 18px);
+}
+
+/* 개인 보관함 작품 목록과 확대 화면 */
+.collection-browser .artgrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.collection-browser .artgrid[hidden] {
+  display: none;
+}
+
+.collection-browser .artgrid button {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.collection-browser .artgrid img {
+  width: auto;
+  height: clamp(36px, 8dvh, 76px);
+  object-fit: contain;
+}
+
+.collection-browser .artgrid small {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.collection-browser .current-art {
+  border-color: #dcb77e;
+}
+
+.collection-browser .art-detail img {
+  max-height: min(25dvh, 200px);
+  width: auto;
+  max-width: 100%;
+}
+
+.collection-browser .stack:empty,
+.collection-browser > div:empty {
+  display: none;
+}
+
+/* 순위표 대표작 이미지와 미등록 표시 */
+.ranking .rank-art {
+  --thumb: clamp(35px, 8vw, 52px);
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(var(--thumb) + 6px);
+  height: calc(var(--thumb) * 1.25 + 6px);
+  vertical-align: middle;
+}
+
+.ranking .rank-art .thumb {
+  width: var(--thumb);
+  height: calc(var(--thumb) * 1.25);
+  max-width: none;
+}
+
+.ranking .rank-empty {
+  cursor: default;
+}
+
+/* 좁은 영역에서 순위표와 작품 상세 배치 조정 */
+@container (max-width: 850px) {
+  .sign-in .login-desk {
+    margin-block: 4cqw 2cqw;
+  }
+
+  .sign-up {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  }
+
+  .sign-up .login {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .sign-up .login :is(h2, .danger) {
+    grid-column: 1/-1;
+  }
+
+  .sign-up .login label,
+  .sign-up .auth-field {
+    min-width: 0;
+  }
+
+  .sign-up .login :is(label, small) {
+    line-height: 1.2;
+  }
+
+  .sign-up .login label {
+    gap: 2px;
+  }
+}
+@container (max-width: 500px) {
+  .sign-in {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  }
+
+  .sign-up {
+    grid-template-columns: minmax(0, 15%) minmax(0, 1fr);
+  }
+
+  .sign-up .login {
+    gap: 4px 8px;
+    padding: 8px;
+  }
+
+  .menu {
+    padding: 10px;
+  }
+
+  .menu-buttons button {
+    padding: 8px;
+  }
+}
+@media (max-height: 520px), (max-width: 600px) {
+  #modal:has(.start-choices) {
+    padding: 10px;
+  }
+
+  #modal:has(.start-choices) .modal-head {
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+  }
+
+  #modal:has(.start-choices) .stack {
+    gap: 5px;
+  }
+
+  .start-choices button {
+    gap: 3px;
+    padding: 5px;
+  }
+
+  .start-choice .guide-art {
+    width: min(18vw, 12dvh, 80px);
+  }
+
+  .start-choice .resume-details {
+    gap: 2px;
+  }
+}
+
+.sign-in .login-desk {
+  overflow: clip;
+  min-width: 0;
+}
+@container (max-width: 1200px) {
+  .menu h1 {
+    margin-block: 0.2em;
+  }
+
+  .menu-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 400px);
+    max-width: none;
+  }
+}
+
+/* 조작 이름은 한 줄로, 설명과 작품명은 단어 단위로 줄바꿈 */
+:is(.guide-nav, .section-tabs, .studio-actions, .art-actions) button,
+.menu-buttons button, .work-caption button {
+  white-space: nowrap;
+}
+
+:is(.guide-copy, .delivery-slip, .inspector-empty, .start-choice, .result-cover, .gameover-cover) :is(p, strong, small, h3) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .section-tabs, .art-actions {
+    flex-wrap: wrap;
+  }
+
+  :is(.section-tabs, .studio-actions, .art-actions, .guide-nav) button {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+
+  .settlement-ledger .primary {
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
+
+@media (max-width: 420px) {
+  .art-inspector {
+    grid-template-columns: 1fr;
+  }
+
+  .art-inspector .gallery-wall img {
+    max-height: min(24dvh, 170px);
+  }
+
+  .settlement-cards .art-card {
+    min-width: 0;
+    padding: 6px;
+  }
+}
+
+@media (max-height: 520px) {
+  dialog {
+    max-height: 94dvh;
+    overflow-y: auto;
+  }
+
+  .settlement-gallery, .settlement-ledger {
+    gap: 8px;
+  }
+
+  .settlement-cards img {
+    max-height: 84px;
+    object-fit: contain;
+  }
+}
+
+@container (max-width: 500px) {
+  .sign-in .login :is(.primary, a) {
+    white-space: nowrap;
+  }
+
+  .sign-up .login label small {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 620px) and (max-width: 740px) and (max-height: 520px) {
+  .settlement:has(.settlement-gallery) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 12px;
+  }
+
+  .settlement-gallery {
+    padding: 10px;
+  }
+
+  .settlement-cards .art-card {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .settlement-cards img {
+    width: auto;
+    max-width: 100%;
+    height: 58px;
+    justify-self: center;
+  }
+}
+
+@media (max-height: 520px) {
+  .settlement-gallery .guide-nav {
+    position: sticky;
+    bottom: 0;
+    background: #44362a;
+  }
+}

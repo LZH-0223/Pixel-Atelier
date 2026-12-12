@@ -1,0 +1,8 @@
+<header>
+  <a class="brand" href="<%= inGame ? '#' : '/' %>">PIXEL <span>ATELIER</span></a>
+<%# 게임 화면에서만 사용자 닉네임과 로그아웃 버튼 표시 -%>
+  <% if (inGame) { %>
+    <span id="userLabel"><%= user.nickname %></span>
+    <button id="logout" class="small">로그아웃</button>
+  <% } %>
+</header>

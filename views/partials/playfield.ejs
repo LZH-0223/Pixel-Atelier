@@ -1,0 +1,122 @@
+<%# 게임 시작 후 표시되는 영업 화면 -%>
+<section id="game" class="page hidden">
+  <div class="playfield">
+<%# 일시정지 시 표시 -%>
+    <div id="pauseShade" hidden>
+      <div role="status">
+        <strong>일시정지</strong
+        ><span>오른쪽 위 재생 버튼을 눌러 이어가세요.</span>
+      </div>
+    </div>
+    <%# 영업 상태와 시계 %>
+    <div class="stage-hud">
+      <div class="identity-chip">
+        <img src="/assets/favicon.png" alt="" class="face-icon" />
+        <div>
+          <strong id="hudNickname"></strong
+          ><small>DAY <b id="day">01</b></small>
+        </div>
+      </div>
+      <div class="hud-wallet">
+        <span class="stat-chip" aria-label="자산">
+          <i class="coin-mark" aria-hidden="true"></i><b id="money">0 G</b>
+        </span>
+        <span class="stat-chip" aria-label="명성">
+          <i class="fame-mark" aria-hidden="true">★</i><b id="rep">0</b>
+        </span>
+        <span class="stat-chip region-chip"
+          ><i aria-hidden="true">⌂</i><b id="region"></b
+        ></span>
+<%# 시계 바늘을 회전시켜 남은 시간 표시 -%>
+        <div class="clock" id="roundClock" role="timer" aria-live="off">
+          <svg viewBox="0 0 60 60" aria-hidden="true">
+            <circle
+              cx="30"
+              cy="30"
+              r="26"
+              fill="#f8deb0"
+              stroke="#543a30"
+              stroke-width="4"
+            />
+            <path
+              d="M30 7v6 M53 30h-6 M30 53v-6 M7 30h6"
+              stroke="#84644b"
+              stroke-width="2"
+            />
+            <path
+              id="hand"
+              d="M30 30V11"
+              stroke="#a34d38"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <circle cx="30" cy="30" r="3" fill="#4e362a" />
+          </svg>
+        </div>
+        <button
+          id="pause"
+          class="pause-icon"
+          aria-label="일시정지"
+          title="일시정지"
+        ></button>
+      </div>
+    </div>
+    <%# 전시대와 손님 이동 영역 %>
+    <div class="street" role="group" aria-label="골목 화실 전시장">
+      <canvas
+        class="street-art"
+        id="streetArt"
+        width="320"
+        height="160"
+        aria-hidden="true"
+      ></canvas>
+<%# 네 전시 슬롯과 중앙 화가 스프라이트 배치 -%>
+      <div class="display">
+        <button type="button" class="slot" data-slot="0"></button>
+        <button type="button" class="slot" data-slot="1"></button>
+        <div
+          class="painter"
+          role="img"
+          aria-label="팔레트를 들고 붓질하는 화가"
+        >
+          <canvas class="sprite" width="32" height="40"></canvas>
+        </div>
+        <button type="button" class="slot" data-slot="2"></button>
+        <button type="button" class="slot" data-slot="3"></button>
+      </div>
+<%# 방문객 캔버스와 대사 요소가 동적 추가 -%>
+      <div class="road" id="road" aria-label="거리를 지나는 손님들"></div>
+    </div>
+    <canvas id="paving" width="320" height="40" aria-hidden="true"></canvas>
+<%# 그림판, 우편함, 도움말, 메뉴 등 영업 조작 버튼 -%>
+    <div class="field-tools" role="group" aria-label="화실 도구">
+      <button
+        class="tile-icon tile-draw"
+        id="draw"
+        aria-label="그림 그리기"
+        title="그림 그리기"
+      ></button>
+      <button
+        class="tile-icon tile-mail"
+        id="mailbox"
+        aria-label="우편함"
+        title="우편함"
+      ></button>
+      <button
+        class="tile-icon tile-help"
+        id="helpGame"
+        aria-label="도움말"
+        title="도움말"
+      ></button>
+      <button
+        class="tile-icon tile-menu"
+        id="exit"
+        aria-label="메뉴"
+        title="메뉴로 돌아가기"
+      ></button>
+    </div>
+    <div id="streetOffer">
+      <div id="offerBar" hidden role="region" aria-label="구매 제안"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pixel Atelier</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/atelier.css">
+  <link rel="stylesheet" href="/css/screens.css">
+</head>
+
+<body>
+<%# 인증 화면용 공통 헤더 포함 -%>
+  <%- include('partials/header', { inGame: false }) %>
+
+  <main class="atelier-stage">
+    <section class="auth sign-in<%= register ? ' sign-up' : '' %>">
+      <h1 class="cover-title">Pixel Atelier</h1>
+
+      <div class="login-desk">
+<%# register 값에 따라 폼의 제출 경로와 제목 변경 -%>
+        <form class="panel login" method="post" action="<%= register ? '/register' : '/login' %>">
+          <h2><%= register ? '회원가입' : '로그인' %></h2>
+<%# 서버 오류와 비동기 가입 오류를 표시하는 영역 -%>
+          <p class="danger" id="authError" role="alert"><%= error %></p>
+
+          <label>
+            아이디<% if (register) { %> <small>영문·숫자 8~20자</small><% } %>
+            <input name="loginId" value="<%= locals.loginId || '' %>" required maxlength="20" autocomplete="username">
+          </label>
+
+          <div class="auth-field">
+            <label for="password">비밀번호<% if (register) { %> <small>8~20자</small><% } %></label>
+            <input id="password" data-title="비밀번호" name="password" type="password" required
+                   maxlength="<%= register ? 20 : 64 %>" autocomplete="<%= register ? 'new-password' : 'current-password' %>">
+          </div>
+
+<%# 회원가입 모드에서만 비밀번호 확인과 닉네임 입력란 출력 -%>
+          <% if (register) { %>
+            <div class="auth-field">
+              <label for="confirmation">비밀번호 확인</label>
+              <input id="confirmation" data-title="비밀번호 확인" type="password" name="confirmation"
+                     required maxlength="20" autocomplete="new-password">
+            </div>
+
+            <label>
+              닉네임 <small>2~10자</small>
+              <input name="nickname" value="<%= locals.nickname || '' %>" required maxlength="10">
+            </label>
+          <% } %>
+
+          <button class="primary"><%= register ? '가입하기' : '화실 입장' %></button>
+          <a href="<%= register ? '/login' : '/register' %>"><%= register ? '로그인으로' : '회원가입' %></a>
+        </form>
+      </div>
+    </section>
+  </main>
+
+<%# 비밀번호 표시 전환 및 비동기 가입 스크립트 -%>
+  <script defer src="/js/password.js?v=<%= version %>"></script>
+</body>
+</html>

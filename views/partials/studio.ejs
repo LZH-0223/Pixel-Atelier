@@ -1,0 +1,61 @@
+<%# 그림 제작을 위한 모달 대화창 -%>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <div class="modal-head">
+    <h2 id="studioTitle">작업실</h2>
+    <button id="closeStudio" aria-label="그림판 닫기">×</button>
+  </div>
+  <div class="studio-layout">
+    <div class="canvas-column">
+      <div class="canvas-mount">
+<%# 실제 RGBA 그림 데이터가 저장되는 캔버스 -%>
+        <canvas
+          id="canvas"
+          width="320"
+          height="400"
+          aria-label="세로형 그림 그리기 영역"
+        ></canvas>
+      </div>
+      <p class="note" id="studioNote" role="status"></p>
+    </div>
+    <%# 팔레트·브러시와 작품 완성 도구 %>
+    <aside aria-label="그림 도구">
+      <div class="tool-label">팔레트</div>
+<%# 공통 색상 설정에서 팔레트 버튼 동적 생성 -%>
+      <div id="palette" role="group" aria-label="물감 색"></div>
+      <label class="color-picker"
+        >자유 색상
+        <input id="color" type="color" value="#000000" />
+      </label>
+      <label
+        >브러시
+<%# 그림 도구 선택 -%>
+        <select id="brush">
+          <option value="round">원형 펜</option>
+          <option value="square">사각형 펜</option>
+          <option value="fill">채우기</option>
+          <option value="spray">스프레이</option>
+          <option value="erase">지우개</option>
+        </select>
+      </label>
+      <label
+        >굵기
+<%# 브러시 크기 조절 -%>
+        <input id="size" type="range" min="1" max="64" value="6" />
+      </label>
+      <div class="studio-actions">
+        <button id="undo">실행 취소</button>
+        <button id="clear">전체 지우기</button>
+      </div>
+      <div id="studioConfirm"></div>
+      <button
+        type="button"
+        class="primary"
+        id="complete"
+        aria-describedby="exhibitIssue"
+      >
+        작품 완성
+      </button>
+      <p id="exhibitIssue" role="status"></p>
+    </aside>
+  </div>
+</dialog>

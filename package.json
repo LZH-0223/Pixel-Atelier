@@ -1,0 +1,21 @@
+{
+  "name": "pixel-atelier",
+  "version": "0.20.25",
+  "private": true,
+  "description": "Pixel Atelier · 골목 화실 경영 게임",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "bcrypt": "6.0.0",
+    "connect-mongo": "5.1.0",
+    "ejs": "3.1.10",
+    "express": "4.21.2",
+    "express-session": "1.18.2",
+    "mongoose": "8.19.0",
+    "pngjs": "7.0.0"
+  }
+}

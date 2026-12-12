@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pixel Atelier · 화가의 하루</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/atelier.css">
+    <link rel="stylesheet" href="/css/screens.css">
+  </head>
+<%# 로그인 사용자 정보를 data 속성으로 전달하고 게임 화면에서 참조 -%>
+  <body data-nickname="<%= user.nickname %>" data-login="<%= user.loginId %>">
+    <%- include('partials/header', { inGame: true }) %>
+    <%# 시간대별 조명 색상 필터 %>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        <filter id="paper-ink" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="1.025" />
+            <feFuncG type="linear" slope="1.115" />
+            <feFuncB type="linear" slope="1.29" />
+          </feComponentTransfer>
+        </filter>
+        <filter id="outdoor-light" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="1" intercept="0" />
+            <feFuncG type="linear" slope="1" intercept="0" />
+            <feFuncB type="linear" slope="1" intercept="0" />
+          </feComponentTransfer>
+        </filter>
+        <filter id="studio-light" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="linear" slope="1" intercept="0" />
+            <feFuncG type="linear" slope="1" intercept="0" />
+            <feFuncB type="linear" slope="1" intercept="0" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+    <style>
+      .street .visitor,
+      .street .easel-frame,
+      .street .slot img {
+        filter: url(#outdoor-light);
+      }
+
+      .street .painter .sprite {
+        filter: url(#studio-light);
+      }
+    </style>
+    <main class="atelier-stage">
+<%# 게임 시작, 도움말, 순위 및 설정 메뉴 -%>
+      <section id="menu" class="page menu">
+        <div class="eyebrow">THE ART OF SURVIVAL</div>
+        <h1>Pixel Atelier</h1>
+        <p>화가의 하루</p>
+        <div class="menu-buttons">
+          <button data-menu="start" class="primary">게임 시작 <span>▶</span></button>
+          <button data-menu="help">게임 설명 <span>?</span></button>
+          <button data-menu="ranking">예술의 전당 <span>★</span></button>
+          <button data-menu="settings">게임 설정 <span>⚙</span></button>
+        </div>
+      </section>
+<%# 영업 화면과 HUD를 별도 템플릿에서 불러오기 -%>
+      <%- include('partials/playfield') %>
+    </main>
+<%# 게임 및 구매 알림 표시 영역 -%>
+    <div id="offerNotices" popover="manual" aria-live="polite" aria-relevant="additions"></div>
+    <%# 메뉴와 우편함에서 공유하는 대화창 %>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button id="closeModal" aria-label="닫기">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </dialog>
+<%# 그림판 대화창 템플릿 포함 -%>
+    <%- include('partials/studio') %>
+<%# 캔버스 배경 및 스프라이트에 사용할 이미지 미리 로드 -%>
+    <img hidden id="district-alley" alt="" src="/assets/alley.png">
+    <img hidden id="district-market" alt="" src="/assets/market.png">
+    <img hidden id="district-noble" alt="" src="/assets/noble.png">
+    <img hidden id="painterSheet" alt="" src="/assets/painter.png">
+    <img hidden id="visitorSheet" alt="" src="/assets/visitors.png">
+
+<%# 공통 설정 및 NPC 데이터부터 순서대로 로드 -%>
+    <script defer src="/config/publicConfig.js?v=<%= version %>"></script>
+    <script defer src="/config/colorConfig.js?v=<%= version %>"></script>
+    <script defer src="/js/visitorProfiles.js?v=<%= version %>"></script>
+    <script defer src="/js/data/visitorDialogue.js?v=<%= version %>"></script>
+    <script defer src="/js/gameRules.js?v=<%= version %>"></script>
+
+<%# 공통 UI, API 통신, 배경 및 그림판 모듈 로드 -%>
+    <script defer src="/js/ui.js?v=<%= version %>"></script>
+    <script defer src="/js/password.js?v=<%= version %>"></script>
+    <script defer src="/js/gameStore.js?v=<%= version %>"></script>
+    <script defer src="/js/street-background.js?v=<%= version %>"></script>
+    <script defer src="/js/visitors.js?v=<%= version %>"></script>
+    <script defer src="/js/studio.js?v=<%= version %>"></script>
+
+<%# 기능별 화면 및 거래 모듈 로드 -%>
+    <script defer src="/js/menu.js?v=<%= version %>"></script>
+    <script defer src="/js/venues.js?v=<%= version %>"></script>
+    <script defer src="/js/commission-ui.js?v=<%= version %>"></script>
+    <script defer src="/js/exhibition.js?v=<%= version %>"></script>
+    <script defer src="/js/notices.js?v=<%= version %>"></script>
+    <script defer src="/js/offers.js?v=<%= version %>"></script>
+    <script defer src="/js/settlement.js?v=<%= version %>"></script>
+<%# 의존 모듈이 로드된 뒤 클라이언트 게임 제어 시작 -%>
+    <script defer src="/js/game.js?v=<%= version %>"></script>
+  </body>
+</html>

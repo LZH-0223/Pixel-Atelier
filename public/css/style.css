@@ -1,0 +1,406 @@
+/* 공통 배경색과 글자색 */
+:root {
+  --bg: #201c19;
+  --panel: #352d26;
+  --line: #806747;
+  --ink: #f3e5cb;
+  --muted: #c3ae91;
+  --gold: #d4ad68;
+  --dark: #191612;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 전체 페이지 배경과 기본 글꼴, 여백 설정 */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, 'Malgun Gothic', sans-serif;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* 공통 버튼의 모양과 상호작용 상태 */
+button {
+  cursor: pointer;
+  background: #4a3c30;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+
+button:hover:not(:disabled) {
+  background: #685139;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #f0cb88;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: #a57c43;
+  color: #fff4d8;
+  border-color: #e5bf7b;
+  font-weight: 700;
+}
+
+.small {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+a {
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 상단 헤더와 브랜드, 계정 표시 영역 */
+header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 4%;
+  border-bottom: 1px solid #534535;
+}
+
+.brand {
+  font-family: Georgia, serif;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+#userLabel {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 32px 4%;
+}
+
+/* 공통 제목과 설명문 타이포그래피 */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+h1 {
+  font-family: Georgia, 'Malgun Gothic', serif;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.22;
+  margin: 16px 0;
+  color: #f0d9ab;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.panel,
+/* 대화창 기본 스타일 */
+dialog {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  box-shadow: 0 12px 35px #0005;
+}
+
+/* 인증 폼과 입력 요소의 공통 디자인 */
+.login {
+  padding: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.login p {
+  margin: 0;
+}
+
+.login label,
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+input:not([type='range']):not([type='color']),
+select {
+  padding: 10px;
+  background: #211c18;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  width: 100%;
+  border-radius: 2px;
+}
+
+small,
+.note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 메인 메뉴 및 시작 버튼 배치 */
+.menu {
+  text-align: center;
+  min-height: 70vh;
+  padding: 48px 0;
+  background: radial-gradient(ellipse at center, #47382a 0, transparent 70%);
+}
+
+.menu h1 {
+  font-size: clamp(45px, 8vw, 82px);
+}
+
+.menu-buttons {
+  display: grid;
+  gap: 12px;
+  max-width: 310px;
+  margin: 35px auto;
+}
+
+.menu-buttons button {
+  text-align: left;
+  font-size: 18px;
+  padding: 16px 20px;
+}
+
+.menu-buttons span {
+  float: right;
+  color: #e2c58e;
+}
+
+/* 영업 시간 시계 */
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.clock svg {
+  width: 56px;
+}
+
+dialog {
+  color: var(--ink);
+  padding: 20px;
+  max-width: min(620px, 92vw);
+  width: 100%;
+  max-height: 92vh;
+  overflow: auto;
+  border-radius: 4px;
+}
+
+dialog::backdrop {
+  background: #100c09b8;
+}
+
+/* 공통 대화창 제목 및 닫기 버튼 */
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-head button {
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px 12px;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+/* 예술의 전당 순위표와 작품 보관함 그리드 */
+.ranking {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ranking th,
+.ranking td {
+  padding: 9px;
+  border-bottom: 1px solid #6a543f;
+  text-align: left;
+}
+
+.artgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.artgrid button {
+  padding: 5px;
+}
+
+/* 그림판 도구, 색상 선택 및 브러시 크기 조절 */
+.studio-layout aside {
+  display: grid;
+  gap: 8px;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+input[type='color'] {
+  width: 100%;
+  height: 32px;
+  border: 1px solid var(--line);
+  padding: 0;
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: #d3ab6d;
+}
+
+#palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+#palette button {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #d2bd9e;
+}
+
+.danger {
+  color: #e89b83;
+}
+
+/* 작품 확대 이미지의 비율과 최대 크기 */
+.large-art {
+  display: block;
+  max-width: 100%;
+  max-height: 55vh;
+  margin: auto;
+  background: white;
+  image-rendering: pixelated;
+}
+
+/* 좁은 화면에서 UI 배치를 조정 */
+@media (max-width: 680px) {
+  .studio-layout aside {
+    max-height: none;
+  }
+
+  main {
+    padding: 16px 3%;
+  }
+}
+
+.canvas-column {
+  min-width: 0;
+}
+
+.canvas-column .note {
+  margin: 0.8rem 0 0;
+}
+
+.tool-label,
+.color-picker {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.color-picker {
+  grid-template-columns: 1fr 44px;
+  align-items: center;
+}
+
+/* 현재 선택한 팔레트 색상을 강조 */
+#palette button[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.studio-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.studio-actions button {
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 13px;
+}
+
+#studioNote[data-warning='true'] {
+  color: #ffcf80;
+}
+
+@media (max-width: 680px) {
+  #studio {
+    padding: 14px;
+  }
+
+  .studio-layout aside {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .studio-layout aside .tool-label,
+  #palette,
+  .color-picker {
+    grid-column: 1 / -1;
+  }
+
+  #palette {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  #palette button {
+    min-height: 22px;
+  }
+
+  .studio-actions {
+    grid-column: 1 / -1;
+  }
+}
